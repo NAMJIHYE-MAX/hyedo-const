@@ -233,6 +233,11 @@ h2.sec-title{
   margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);
   font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.34);font-weight:700;position:relative;z-index:2;
 }
+.promo-num{
+  position:absolute;right:18px;bottom:44px;z-index:1;
+  font-size:132px;font-weight:800;line-height:1;letter-spacing:-.06em;
+  color:rgba(255,255,255,.07);pointer-events:none;user-select:none;
+}
 .promo-cta{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
 .promo-cta:hover{color:var(--pink);border-color:var(--pink)}
 .promo-list{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 28px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
@@ -564,6 +569,7 @@ a.c-v:hover{color:var(--pink)}
   .prize-r{text-align:left}
   .promo-grid{grid-template-columns:1fr;gap:16px}
   .promo-card{padding:28px 24px}
+  .promo-num{display:none}
   .promo-list{padding:8px 20px}
   .award{grid-template-columns:96px minmax(0,1fr);row-gap:8px}
   .award-amt{grid-column:2;text-align:left}
