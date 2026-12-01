@@ -2,6 +2,32 @@
 (function () {
   'use strict';
 
+  /* ---------- language (ko / en) ---------- */
+  var LANG = /^en/i.test(document.documentElement.lang || 'ko') ? 'en' : 'ko';
+  var T = LANG === 'en' ? {
+    agree: 'Please agree to the collection and use of your details.',
+    subject: '[Website enquiry] ',
+    company: 'Company / organisation: ',
+    name: 'Contact name: ',
+    phone: 'Phone: ',
+    email: 'E-mail: ',
+    body: 'Message:',
+    footer: '— Sent from the enquiry form on the HYEDO CONSTRUCTION website',
+    open: 'Open menu',
+    close: 'Close menu'
+  } : {
+    agree: '개인정보 수집·이용에 동의해 주세요.',
+    subject: '[홈페이지 문의] ',
+    company: '회사·기관명: ',
+    name: '담당자: ',
+    phone: '연락처: ',
+    email: '이메일: ',
+    body: '문의 내용:',
+    footer: '— 혜도건설(주) 홈페이지 문의 양식에서 작성',
+    open: '메뉴 열기',
+    close: '메뉴 닫기'
+  };
+
   /* ---------- mobile nav ---------- */
   var menuBtn = document.getElementById('menuBtn');
   var mobileNav = document.getElementById('mobileNav');
@@ -9,7 +35,7 @@
     menuBtn.addEventListener('click', function () {
       var open = mobileNav.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      menuBtn.setAttribute('aria-label', open ? T.close : T.open);
     });
     mobileNav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
@@ -105,19 +131,19 @@
       if (!name.value.trim()) { name.focus(); name.reportValidity(); return; }
       if (!phone.value.trim()) { phone.focus(); phone.reportValidity(); return; }
       if (!body.value.trim()) { body.focus(); body.reportValidity(); return; }
-      if (agree && !agree.checked) { agree.focus(); alert('개인정보 수집·이용에 동의해 주세요.'); return; }
+      if (agree && !agree.checked) { agree.focus(); alert(T.agree); return; }
 
-      var subject = '[홈페이지 문의] ' + (company.value.trim() || name.value.trim());
+      var subject = T.subject + (company.value.trim() || name.value.trim());
       var lines = [
-        '회사·기관명: ' + company.value.trim(),
-        '담당자: ' + name.value.trim(),
-        '연락처: ' + phone.value.trim(),
-        '이메일: ' + email.value.trim(),
+        T.company + company.value.trim(),
+        T.name + name.value.trim(),
+        T.phone + phone.value.trim(),
+        T.email + email.value.trim(),
         '',
-        '문의 내용:',
+        T.body,
         body.value.trim(),
         '',
-        '— 혜도건설(주) 홈페이지 문의 양식에서 작성'
+        T.footer
       ];
       window.location.href = 'mailto:hyedoco@hanmail.net'
         + '?subject=' + encodeURIComponent(subject)

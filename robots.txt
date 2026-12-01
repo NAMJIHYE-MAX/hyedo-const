@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /.git/
 
-Sitemap: https://namjihye-max.github.io/hyedo-const/sitemap.xml
+Sitemap: https://hyedo.com/sitemap.xml
