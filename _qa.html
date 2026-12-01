@@ -6,29 +6,32 @@
 <title>QA frame</title>
 <style>
   html,body{margin:0;background:#1b1b1b;color:#fff;font:13px/1.5 sans-serif}
-  .row{display:flex;gap:20px;padding:20px;justify-content:center;align-items:flex-start}
+  .row{display:flex;gap:20px;padding:16px;justify-content:center;align-items:flex-start}
   .col{display:flex;flex-direction:column;gap:8px}
   .cap{font-size:12px;color:#9aa}
   iframe{display:block;border:0;background:#fff}
 </style>
 </head>
 <body>
-<div class="row">
-  <div class="col"><div class="cap">390 — index</div><iframe id="a" src="/hyedo-const/?v=7" width="390"></iframe></div>
-  <div class="col"><div class="cap">390 — en</div><iframe id="b" src="/hyedo-const/en.html?v=7" width="390"></iframe></div>
-  <div class="col"><div class="cap">768 — index</div><iframe id="c" src="/hyedo-const/?v=7" width="768"></iframe></div>
-</div>
+<div class="row" id="row"></div>
 <script>
-  ['a','b','c'].forEach(function(id){
-    var f = document.getElementById(id);
+  function frame(src, w, label){
+    var col = document.createElement('div'); col.className = 'col';
+    var cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = label;
+    var f = document.createElement('iframe'); f.width = w; f.src = src; f.style.height = '700px';
     f.addEventListener('load', function(){
       try {
-        f.style.height = '600px';
-        var h = f.contentWindow.document.documentElement.scrollHeight;
-        f.style.height = h + 'px';
+        var d = f.contentWindow.document;
+        f.style.height = Math.max(700, d.documentElement.scrollHeight) + 'px';
       } catch(e){}
     });
-  });
+    col.appendChild(cap); col.appendChild(f); document.getElementById('row').appendChild(col);
+  }
+  setTimeout(function(){
+    frame('/hyedo-const/?v=7', 390, '390 — index');
+    frame('/hyedo-const/en.html?v=7', 390, '390 — en');
+    frame('/hyedo-const/?v=7', 768, '768 — index');
+  }, 900);
 </script>
 </body>
 </html>
