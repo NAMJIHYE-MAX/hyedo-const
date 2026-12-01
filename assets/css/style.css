@@ -327,7 +327,7 @@ h2.sec-title{
 .thumb{
   position:relative;aspect-ratio:16/10;display:flex;align-items:flex-end;justify-content:center;
   background:#EDEFF3;overflow:hidden;
-  background-repeat:no-repeat;background-position:center 40%;background-size:74px 74px;
+  background-repeat:no-repeat,no-repeat;background-position:center 40%,center;background-size:74px 74px,cover;
 }
 .thumb::before{
   content:"";position:absolute;inset:0;
