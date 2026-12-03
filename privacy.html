@@ -15,19 +15,12 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261203a">
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
 <header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="index.html" aria-label="혜도건설 홈">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="0" y="0" width="32" height="32" rx="6" fill="rgba(255,255,255,.08)"/>
-        <path d="M8 25V7h3.6v7h8.8V7H24v18h-3.6v-7.6h-8.8V25z" fill="#fff"/>
-        <rect x="14.6" y="19.6" width="2.8" height="2.8" fill="#FF1E8A"/>
-      </svg>
-      <span class="brand-txt">
-        <span class="brand-name">HYEDO</span>
-        <span class="brand-sub">CONSTRUCTION CO., LTD.</span>
-      </span>
+      <img class="brand-logo" src="assets/img/hyedo-logo-reverse.svg" alt="HYEDO CONSTRUCTION CO., LTD." width="123" height="46">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="about.html">기업소개</a>
@@ -38,17 +31,25 @@
       <a href="contact.html">문의</a>
     </nav>
     <div class="header-tools">
-      <div class="lang" aria-label="언어 선택">
-        <a href="index.html" class="on">KO</a>
+      <div class="lang" aria-label="Language">
+        <a href="privacy.html" class="on" aria-current="true">KO</a>
         <span>|</span>
         <a href="en.html">EN</a>
       </div>
-      <a class="tel-btn" href="tel:+82518167561">051-816-7561</a>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="about.html">기업소개</a>
+    <a href="business.html">사업영역</a>
+    <a href="projects.html">프로젝트</a>
+    <a href="social.html">사회적 가치</a>
+    <a href="news.html">기업소식</a>
+    <a href="contact.html">문의</a>
+  </nav>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
     <article class="policy">
       <h1>개인정보처리방침</h1>
@@ -178,5 +179,6 @@
   </div>
 </footer>
 
+<script src="assets/js/main.js?v=20261201k" defer></script>
 </body>
 </html>
