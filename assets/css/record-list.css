@@ -1,16 +1,16 @@
 /* 시공실적 요약 목록 — 금액 대신 발주처·준공 여부 표기 (2026.12) */
 .pl-row>div:first-child{flex:1 1 auto;min-width:0}
-.pl-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 1 auto;max-width:48%}
-.pl-client{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.4;text-align:right}
-.pl-status{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--gray-2);white-space:nowrap;line-height:1.4}
-.pl-status.is-done{color:#0E6B4C;border-color:#BFE3D4;background:#EEF8F2}
-.pl-status.is-now{color:#8A5A00;border-color:#EFD9A6;background:#FDF5E3}
+.pl-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto;max-width:52%}
+.pl-client{font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.4;text-align:right}
+.promo-list .pl-row:last-child{border-bottom:0}
+.pl-status{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:#6E7684;background:#FBF9F5;white-space:nowrap;line-height:1.4}
+.pl-status.is-now{color:var(--accent);border-color:#C6DBF9;background:#EEF4FE}
 .promo-note{margin:18px 0 0;font-size:12.5px;color:var(--gray-2);line-height:1.6}
-.promo-stamp--kr{letter-spacing:.08em;font-size:10px}
 @media (max-width:640px){
-  .pl-row{gap:10px}
-  .pl-side{max-width:50%}
-  .pl-client{font-size:12px}
-  .pl-status{font-size:10px;padding:2px 7px}
-  .pl-sub{font-size:11px}
+  .pl-row{flex-direction:column;align-items:flex-start;gap:9px}
+  .pl-name{font-size:14px}
+  .pl-side{flex-direction:row;align-items:center;gap:9px;max-width:100%}
+  .pl-client{font-size:12px;text-align:left}
+  .pl-status{font-size:10px;padding:2px 8px}
+  .promo-note{font-size:12px}
 }
